@@ -1,0 +1,53 @@
+БИЛЕТ 21. Задание №1 (теоретическое)
+Хранение настроек приложения: QSettings
+
+1. Назначение QSettings
+   - Класс Qt для постоянного хранения настроек приложения между
+     запусками (параметры окон, пользовательские предпочтения,
+     последние открытые файлы и т.п.).
+   - Автоматически выбирает формат хранения в зависимости от ОС.
+
+2. Форматы хранения (INI, реестр)
+   - Windows: реестр (HKEY_CURRENT_USER\Software\<Организация>\<Приложение>)
+     или INI-файл (если указан QSettings::IniFormat).
+   - Linux: INI-подобный файл в ~/.config/<Организация>/<Приложение>.conf
+     (или ~/.config/<Организация>/<Приложение>.ini).
+   - macOS: plist-файл в ~/Library/Preferences/<Организация>.<Приложение>.plist
+     (или домен обратного порядка).
+   - Формат можно задать явно: QSettings(QSettings::IniFormat,
+     QSettings::UserScope, "Org", "App").
+
+3. Аргументы организации и приложения
+   - QSettings(const QString& organization, const QString& application)
+     — используются для формирования пути/ключа хранения.
+   - Организация и приложение задают пространство имён настроек.
+   - Пример: QSettings settings("EPK", "Bilet21");
+
+4. Группы (beginGroup / endGroup)
+   - Позволяют логически группировать ключи: settings.beginGroup("user");
+     settings.setValue("name", "Diana"); settings.endGroup();
+   - Эквивалентно префиксу ключа: "user/name".
+   - Упрощают организацию и чтение связанных настроек.
+   - Вложенные группы поддерживаются.
+
+5. Типы сохраняемых значений
+   - QSettings работает с QVariant: int, double, bool, QString,
+     QStringList, QByteArray, QDateTime, QColor, QSize и др.
+   - Пользовательские типы можно сохранять через qRegisterMetaType()
+     и QDataStream.
+   - При чтении value(key, defaultValue) возвращает QVariant;
+     для получения нужного типа — .toInt(), .toString() и т.д.
+
+6. Метод sync()
+   - QSettings::sync() записывает изменения на диск немедленно.
+   - Обычно запись происходит автоматически при уничтожении объекта
+     QSettings или по таймеру; sync() нужен, если важно сохранить
+     немедленно (например, перед аварийным завершением).
+   - Также есть status() для проверки ошибок доступа.
+
+7. Где физически хранятся настройки на разных ОС
+   - Windows: реестр (HKCU\Software\<Org>\<App>) или INI-файл.
+   - Linux: ~/.config/<Org>/<App>.conf (или .ini) — в зависимости от
+     формата; системные настройки — /etc/xdg/<Org>/<App>.conf.
+   - macOS: ~/Library/Preferences/<Org>.<App>.plist.
+   - Точный путь можно получить через settings.fileName().
