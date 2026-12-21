@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
-project(bilet9_override LANGUAGES CXX)
+project(bilet10_virtual LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(bilet9
+add_executable(bilet10
     main.cpp
-    src/animal.cpp
-    include/animal.h
+    src/figure.cpp
+    include/figure.h
 )
 
-target_include_directories(bilet9 PRIVATE include)
+target_include_directories(bilet10 PRIVATE include)
