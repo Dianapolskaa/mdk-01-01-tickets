@@ -1,0 +1,56 @@
+БИЛЕТ 24. Задание №1 (теоретическое)
+Работа с файловой системой в Qt: QFile, QDir, QFileInfo
+
+1. QFile и режимы открытия
+   - QFile — работа с файлами: open(), close(), read(), write(),
+     readAll(), exists(), remove(), rename().
+   - Режимы QIODevice:
+       QIODevice::ReadOnly — только чтение;
+       QIODevice::WriteOnly — только запись (перезапись);
+       QIODevice::ReadWrite — чтение и запись;
+       QIODevice::Append — дозапись в конец;
+       QIODevice::Truncate — обрезать файл при открытии;
+       QIODevice::Text — текстовая обработка переводов строк.
+   - Комбинация: QIODevice::WriteOnly | QIODevice::Text.
+
+2. Чтение построчно и целиком
+   - Построчно: QTextStream in(&file); while (!in.atEnd()) {
+       QString line = in.readLine(); ... }
+   - Целиком: QString all = in.readAll();
+   - Бинарное чтение: file.readAll() возвращает QByteArray.
+   - Ошибка открытия: if (!file.open(...)) — обработать, не продолжать.
+
+3. Ошибка errorString()
+   - QFile::errorString() — текстовое описание последней ошибки
+     (например, «No such file or directory», «Permission denied»).
+   - Полезно для логирования и диагностики.
+   - Также QFile::error() возвращает код ошибки (QFileDevice::FileError).
+
+4. QDir: списки файлов entryList, создание/удаление каталогов, переход по путям
+   - entryList(filters, sort) — список имён файлов/каталогов.
+     Фильтры: QDir::Files, QDir::Dirs, QDir::NoDotAndDotDot, QDir::Hidden.
+     Сортировка: QDir::Name, QDir::Time, QDir::Size.
+   - mkpath(path) — создать каталог и все промежуточные.
+   - mkdir(name) — создать один каталог.
+   - rmdir(path) / rmpath(path) — удалить каталог (и промежуточные).
+   - QDir::currentPath() — текущий рабочий каталог.
+   - QDir::setCurrent(path) — сменить рабочий каталог.
+   - filePath(name) — собрать путь из каталога и имени.
+   - QDir::exists() — проверить существование каталога.
+
+5. Взаимодействие с QFileInfo
+   - QFileInfo — метаданные файла: имя (fileName), путь (path,
+     absoluteFilePath), размер (size), даты (lastModified, created),
+     расширение (suffix), права (isReadable, isWritable, isExecutable),
+     существование (exists), тип (isFile, isDir, isSymLink).
+   - Пример: QFileInfo fi(path); if (fi.exists() && fi.isFile()) { ... }.
+   - Удобно для проверок перед открытием и отображения информации о файле.
+
+6. Типовые сценарии
+   - Сканирование каталога (DirScanner): QDir::entryList(QDir::Files |
+     QDir::NoDotAndDotDot, QDir::Name), сохранение списка в текстовый
+     файл через QFile + QTextStream.
+   - Создание каталога перед записью: QDir().mkpath(dir).
+   - Проверка существования и прав: QFile::exists(), QFileInfo.
+   - Рекурсивный обход: QDirIterator(dir, QDir::Files,
+     QDirIterator::Subdirectories).
