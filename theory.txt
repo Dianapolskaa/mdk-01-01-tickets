@@ -1,0 +1,47 @@
+БИЛЕТ 25. Задание №1 (теоретическое)
+QVariant как универсальный контейнер значения
+
+1. Назначение QVariant
+   - Универсальный контейнер для хранения значения одного из множества
+     типов Qt/C++: int, double, bool, QString, QDate, QDateTime, QByteArray,
+     QColor, QSize, QPoint, пользовательских типов и др.
+   - Позволяет хранить разнородные данные в одном контейнере
+     (QVariantList, QVariantMap, модели данных, QSettings, свойства QObject).
+   - В Qt6 QVariant заменяет QVariant-старый и активно использует QMetaType.
+
+2. Поддерживаемые типы
+   - Базовые: bool, int, uint, long long, double, char, QString, QByteArray.
+   - Даты/время: QDate, QTime, QDateTime.
+   - Контейнеры Qt: QList, QStringList, QVariantList, QVariantMap, QVariantHash.
+   - Геометрия/графика: QPoint, QSize, QRect, QColor, QFont, QPixmap.
+   - Пользовательские типы: после qRegisterMetaType<T>() и Q_DECLARE_METATYPE(T).
+
+3. Преобразования: canConvert, value<T>()
+   - canConvert<T>() — можно ли преобразовать хранимое значение к типу T.
+   - value<T>() (шаблонный метод) — вернуть значение как T (или значение
+     по умолчанию, если тип не совпадает).
+   - toInt(), toString(), toDouble(), toBool() — специализированные
+     преобразования (возвращают 0/пустую строку, если невозможно).
+   - typeName() / typeId() — имя/идентификатор типа хранимого значения.
+   - isValid() — содержит ли QVariant значение (не пустой ли он).
+
+4. Контейнерные обёртки: QVariantList, QVariantMap, QVariantHash
+   - QVariantList = QList<QVariant> — упорядоченный список значений.
+   - QVariantMap = QMap<QString, QVariant> — ассоциативный массив
+     (отсортирован по ключу).
+   - QVariantHash = QHash<QString, QVariant> — хэш-таблица (без сортировки,
+     быстрее поиск).
+   - Удобны для передачи строк таблиц, наборов параметров, JSON-подобных
+     структур.
+
+5. Применение QVariant в настройках (QSettings) и моделях данных
+   - QSettings::setValue(key, QVariant) / value(key) — хранит настройки
+     любого типа через QVariant.
+   - Модели данных (QAbstractItemModel): data() возвращает QVariant,
+     setData() принимает QVariant; Qt::DisplayRole/EditRole и др.
+   - Свойства QObject (Q_PROPERTY) читаются/пишутся через QVariant.
+   - Сигналы/слоты с параметрами QVariant (удобно для обобщённых
+     механизмов, но менее типобезопасно).
+   - Недостаток: отсутствие строгой типизации на этапе компиляции —
+     ошибки типов проявляются в рантайме; для критичных мест лучше
+     использовать конкретные типы/шаблоны.
