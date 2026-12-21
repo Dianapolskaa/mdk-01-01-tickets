@@ -1,0 +1,20 @@
+# CMake / Qt build artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeLists.txt.user*
+*.user
+*.autosave
+
+# Qt Creator
+.qtc_clangd/
+.cache/
+compile_commands.json
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime outputs
+log.txt
+*.db
